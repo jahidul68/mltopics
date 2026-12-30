@@ -41,7 +41,6 @@ K-means believes that groups are round, of similar size, and separated by straig
 - **Centre-based**: closer to its own centre than to other centres. This is what k-means finds.
 - **Contiguity-based**: closer to *at least one* point of its own group than to any point outside. Chains and rings.
 - **Density-based**: crowded areas separated by empty ones.`,
-read:['Course book, chapter 18.1 and 18.2'],
 worked:[{q:r`**To the end, in 1D.** Points 1, 2, 6, 7, 15. $K=2$. Start: centres 1 and 2.`,s:[r`Assign: 1 → A(1). 2, 6, 7, 15 → B(2).`,r`Update: A = 1. B = $(2+6+7+15)/4=7.5$.`,r`Assign: halfway between 1 and 7.5 is 4.25. So 1, 2 → A and 6, 7, 15 → B.`,r`Update: A = 1.5, B = $28/3\approx9.33$. Halfway: 5.4. Nobody changes. Finished.`,r`Cost: $0.25+0.25+(3.33^2+2.33^2+5.67^2)\approx0.5+48.7=49.2$.`,r`Is there something better? {1, 2, 6, 7} and {15}: centre 4, cost $9+4+4+9=26$. Much lower. Our start led to a local minimum.`]},
 {q:r`**A quick rule for 1D.** Centres at 3 and 11. Where is the border?`,s:[r`Exactly halfway: 7.`,r`Everything below 7 joins the first, everything above joins the second. You do not need to compute any distances.`]}],
 py:`import numpy as np

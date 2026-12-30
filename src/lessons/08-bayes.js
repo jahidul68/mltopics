@@ -34,7 +34,6 @@ A disease hits 1 in 100. The test finds 90% of the sick, and gives a false alarm
 ### Update again
 
 A second, independent test? Yesterday's posterior becomes today's prior. Belief is something you keep updating.`,
-read:['Course book, chapter 5.1 (Bayes’ theorem)'],
 worked:[{q:r`**Two bowls.** Red bowl: 2 apples, 6 oranges. Blue bowl: 3 apples, 1 orange. You pick the red bowl with chance 0.4. You get an orange. What is $p(\text{red}\mid\text{orange})$?`,s:[r`Score for red: $0.4\cdot\frac68=0.3$.`,r`Score for blue: $0.6\cdot\frac14=0.15$.`,r`Sum: $0.45$. Divide: $0.3/0.45=\frac23$.`,r`Before: 0.4. After seeing an orange: 0.67. The orange speaks for the red bowl.`]},
 {q:r`**Three classes.** Priors 0.5, 0.3, 0.2. Likelihoods of what we saw: 0.1, 0.4, 0.4. Which class, and how sure?`,s:[r`Scores: $0.05$, $0.12$, $0.08$. Sum $0.25$.`,r`Class 2 wins with $0.12/0.25=0.48$.`,r`Class 3 fits the data just as well (same likelihood), but it is rarer, so it gets less: 0.32.`]}],
 explain:[['Why can we skip the bottom of Bayes’ rule when we only want the most likely class?',r`The bottom is $p(x)$, the same number for every class. Dividing all scores by the same positive number does not change which is largest.`],['A test is "90% accurate" and you test positive. Why can your chance of being sick still be 8%?',r`Because almost everybody is healthy. A small share of a huge healthy group is more people than a large share of a tiny sick group.`]],

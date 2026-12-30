@@ -37,7 +37,6 @@ What you saw:
 ### A valley is not always *the* valley
 
 $(w-3)^2$ has one bottom, so every start ends there. A function with only one bowl like this is called **convex**. A bumpy function has several valleys, and gradient descent stops in the one it happens to roll into. That is a **local minimum**. Remember this difference: linear and logistic regression are bowls, neural networks are mountains.`,
-read:['<a href="https://www.3blue1brown.com/lessons/gradient-descent/">3Blue1Brown: Gradient descent, as text</a>'],
 worked:[{q:r`**Two steps on $E(w)=w^2$**, start $w=4$, $\eta=0.25$.`,s:[r`Slope: $E'(w)=2w=8$.`,r`Step: $w=4-0.25\cdot8=2$.`,r`Slope now: $2\cdot2=4$. Step: $w=2-0.25\cdot4=1$.`,r`Each step halves $w$. It gets closer and closer to 0 with smaller and smaller steps, and $\eta$ never changed.`]},
 {q:r`**Two weights.** $E(w_1,w_2)=w_1^2+3w_2^2$ at $(1,1)$. Which way do we go, with $\eta=0.1$?`,s:[r`Slopes: $2w_1=2$ and $6w_2=6$. Gradient $(2,6)$.`,r`Go the opposite way: $(1,1)-0.1\cdot(2,6)=(0.8,0.4)$.`,r`$E$ went from 4 to $0.64+0.48=1.12$. The step was longer in the steep direction.`]}],
 py:`w = 4.0

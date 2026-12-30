@@ -52,7 +52,6 @@ Different outer folds may pick different winners. That is fine. The two-level er
 Everything that learns from data belongs inside the training part: the mean and spread for standardizing, PCA directions, chosen features. If you standardize with all the data first, the test block has already whispered to the model.
 
 And never add a penalty such as $\lambda\lVert w\rVert^2$ to a test error. The penalty is a training tool. The test asks only: how wrong are the predictions?`,
-read:['Course book, chapter 10','<a href="https://mlu-explain.github.io/cross-validation/">MLU-Explain: Cross-validation</a>','<a href="https://mlu-explain.github.io/train-test-validation/">MLU-Explain: Train, test and validation sets</a>'],
 worked:[{q:r`**Two-level by hand.** Three outer folds, equal size. The table shows the inner (validation) errors for models A, B, C, and the outer test errors.
 
 | fold | inner A | inner B | inner C | test A | test B | test C |

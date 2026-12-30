@@ -25,7 +25,7 @@ Trees from bootstrap samples are still alike: they all start with the same stron
 
 Now the models are trained **one after the other**. Every training point has a weight, which says how important it is. At the start all are $w_i=\frac1N$. In each round:
 
-1. Train a weak model on the weighted data (in the course: on a sample drawn with these weights).
+1. Train a weak model on the weighted data (or on a sample drawn with these weights).
 2. Its weighted error is the sum of the weights of the points it gets **wrong**:
 $$\varepsilon=\sum_{i\text{ wrong}}w_i$$
 3. Its say in the final vote:
@@ -62,7 +62,6 @@ Why ½? The next model should not be able to win by repeating the last one. On t
 | too many rounds | normally harmless | can overfit, especially with wrong labels |
 
 Both usually beat a single model. Neither is protected from overfitting.`,
-read:['Course book, chapter 17','<a href="https://mlu-explain.github.io/random-forest/">MLU-Explain: Random forest</a>'],
 worked:[{q:r`**One AdaBoost round.** 10 points with equal weights. The model gets 2 wrong. Find ε, α and the new weights.`,s:[r`$\varepsilon=2\cdot0.1=0.2$.`,r`$\alpha=\frac12\ln\frac{0.8}{0.2}=\frac12\ln4=\ln2\approx0.69$.`,r`Shortcut. Wrong: $\frac{0.1}{2\cdot0.2}=0.25$ each. Right: $\frac{0.1}{2\cdot0.8}=0.0625$ each.`,r`Check: $2\cdot0.25+8\cdot0.0625=0.5+0.5=1$. A wrong point is now 4 times as important as a right one.`,r`The long way gives the same: times $e^{\alpha}=2$ and $e^{-\alpha}=\frac12$ gives 0.2 and 0.05, sum $0.4+0.4=0.8$. Divide: 0.25 and 0.0625.`]},
 {q:r`**Two rounds, then vote.** Continue. Model 2 gets one of the heavy points wrong and nothing else. Model 3 (after another update) has $\alpha_3=0.4$. For a new point, models 1 and 3 say red, model 2 says blue. Who wins?`,s:[r`$\varepsilon_2=0.25$.`,r`$\alpha_2=\frac12\ln\frac{0.75}{0.25}=\frac12\ln3\approx0.55$.`,r`Red: $0.69+0.4=1.09$. Blue: $0.55$. Red wins.`,r`A plain majority also says red here. It would differ if one α were larger than the other two together.`]}],
 py:`import numpy as np

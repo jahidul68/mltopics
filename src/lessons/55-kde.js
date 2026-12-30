@@ -47,7 +47,6 @@ Other ways:
 - **Average relative density** (ARD): compare your density with the density of your own neighbours. In a loose group, everybody has large distances, and that is normal *there*. A value clearly below 1 means "less dense than my neighbours": suspicious.
 
 An outlier is not automatically a mistake. The method only says "rare".`,
-read:['Course book, chapter 20'],
 worked:[{q:r`**A KDE value.** Points 1, 2, 6. $\sigma=1$. Estimate $p(2)$, and the leave-one-out density of point 2.`,s:[r`Heights at $x=2$: from 1 (1σ): $0.4\cdot0.61=0.24$. From 2 itself: $0.4$. From 6 (4σ): 0.`,r`$p(2)=\frac{0.24+0.4+0}{3}\approx0.21$.`,r`Leave-one-out: drop its own bell, and divide by 2: $\frac{0.24+0}{2}=0.12$.`,r`Point 6: the others are 5σ and 4σ away: leave-one-out density $\approx0$. It is the strange one. With its own bell it would have $0.4/3=0.13$ and look normal.`]},
 {q:r`**Relative density.** $K=1$. Point A: its nearest neighbour B is at distance 4. The nearest neighbour of B is C at distance 1. ARD of A?`,s:[r`density(A) $=\frac14$, density(B) $=\frac11=1$.`,r`ARD(A) = density(A) / average density of its neighbours $=\frac{0.25}{1}=0.25$.`,r`Far below 1: A lives four times less densely than its neighbour. An outlier candidate.`]}],
 py:`import numpy as np

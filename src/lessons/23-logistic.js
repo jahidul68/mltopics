@@ -53,7 +53,6 @@ Give each class its own weights and its own score $z_k=w_k^\top\tilde x$. Then
 $$p(y=k\mid x)=\frac{e^{z_k}}{\sum_j e^{z_j}}$$
 
 All positive, sum 1. The largest score wins, so for the *class* alone you can skip the exponentials. The border between classes 1 and 2 is where $z_1=z_2$, again a straight line. If you add the same number to all scores, nothing changes.`,
-read:['Course book, chapter 8.2 and 15.3','<a href="https://mlu-explain.github.io/logistic-regression/">MLU-Explain: Logistic regression</a>'],
 worked:[{q:r`**Predict and find the border.** $w=(-3,1,2)$. (a) What is $p$ at $(1,1)$? (b) At $(3,1)$? (c) Where does the border cross the axes?`,s:[r`(a) $z=-3+1+2=0$, so $p=0.5$. The point is on the border.`,r`(b) $z=-3+3+2=2$, so $p\approx0.88$.`,r`(c) $x_2=0$: $-3+x_1=0$, so $x_1=3$. $x_1=0$: $x_2=1.5$.`,r`Which side is class 1? Test $(0,0)$: $z=-3$, so that side is class 0. Class 1 is up and to the right, where $(1,2)$ points.`]},
 {q:r`**Softmax.** Scores for three classes: $z=(1,3,1)$. Probabilities? Which class is chosen? What if we use $(11,13,11)$?`,s:[r`Class 2 has the largest score, so it is chosen.`,r`Subtract 1 from all: $(0,2,0)$. That changes nothing. $e^0=1$, $e^2\approx7.4$.`,r`Sum $9.4$. Probabilities: $0.11,\;0.79,\;0.11$.`,r`$(11,13,11)$ minus 11 is $(0,2,0)$ again: the same answer. Only differences between scores count.`]}],
 py:`import numpy as np

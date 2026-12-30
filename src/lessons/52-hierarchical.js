@@ -43,7 +43,6 @@ $\min(d_{AC},d_{BC})$ for minimum linkage, and $\max(d_{AC},d_{BC})$ for maximum
 ### From the tree back to the data
 
 You get a tree and four datasets. Check in this order: the lowest join (which two points are closest, and how far apart?), then the second lowest, and then the last one (which point or group stays alone longest?). For minimum linkage, the last height is the gap between the two last groups.`,
-read:['Course book, chapter 18.3'],
 worked:[{q:r`**Both linkages.** Distances: AB 2, AC 6, AD 10, BC 5, BD 9, CD 4. Build both trees.`,s:[r`Smallest: AB at 2. Both linkages join it first, because single points have only one distance.`,r`**Min**: {AB}–C = min(6, 5) = 5. {AB}–D = min(10, 9) = 9. CD = 4. The smallest is CD at 4.`,r`Then {AB}–{CD} = min(6, 10, 5, 9) = 5. Heights 2, 4, 5.`,r`**Max**: {AB}–C = 6. {AB}–D = 10. CD = 4: join CD at 4.`,r`Then {AB}–{CD} = max(6, 10, 5, 9) = 10. Heights 2, 4, 10. The same tree shape here, but another last height.`]},
 {q:r`**When they differ.** Points on a line: 0, 2, 5, 9.`,s:[r`First join: 0 and 2, at 2.`,r`**Min**: {0,2}–5 = 3, and 5–9 = 4. Join {0,2} with 5 at 3. Then 9 joins at 4. A chain: heights 2, 3, 4.`,r`**Max**: {0,2}–5 = 5, and 5–9 = 4. Join 5 with 9 at 4. Then {0,2} and {5,9} at 9. Two compact pairs: heights 2, 4, 9.`,r`Same data, different trees.`]}],
 py:`import numpy as np

@@ -65,7 +65,6 @@ K-means is what a GMM becomes when all bells are round, equally wide, equally he
 ### Strange points
 
 A point with a very low $p(x)$ fits no group: an anomaly. Attention: its responsibilities still add to 1! A point can belong "99% to group 2" and still be very strange.`,
-read:['Course book, chapter 19'],
 worked:[{q:r`**Responsibility in 1D.** Two groups: $w=(0.8,0.2)$, $\mu=(0,4)$, both $\sigma=1$. Point $x=2$. And $x=3$?`,s:[r`$x=2$ is 2σ from both. Equal heights: $0.4\cdot0.14=0.054$ each.`,r`Scores: $0.8h$ and $0.2h$. So group 1 gets $0.8$. In the exact middle, the weights decide.`,r`$x=3$: group 1 is 3σ away: $0.4\cdot0.011=0.0044$, times 0.8 is $0.0035$.`,r`Group 2 is 1σ away: $0.4\cdot0.61=0.24$, times 0.2 is $0.049$.`,r`$p(z=2\mid x=3)=\frac{0.049}{0.0525}\approx0.93$.`]},
 {q:r`**One M-step.** Points $x=1,2,6$. Responsibilities for group 1: $1,\;0.5,\;0$. New weight and mean of group 1?`,s:[r`$N_1=1.5$.`,r`$w_1=1.5/3=0.5$.`,r`$\mu_1=\frac{1\cdot1+0.5\cdot2+0\cdot6}{1.5}=\frac{2}{1.5}\approx1.33$.`,r`Group 2 gets the rest: $0,0.5,1$: $\mu_2=\frac{1+6}{1.5}\approx4.67$. The point 2 pulls on both.`]}],
 py:`import numpy as np

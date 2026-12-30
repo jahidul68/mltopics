@@ -45,7 +45,6 @@ First **shift** (subtract the mean), then **shrink** (divide by the spread). Aft
 ### The median
 
 Put the numbers in order and take the one in the middle: here 6. If the richest friend buys 1000 books, the mean jumps, but the median stays. So **mean far above median** is a sign of a long tail to the right.`,
-read:['Course book, chapter 4.1 (attribute statistics)'],
 worked:[{q:r`**Data: 1, 3, 3, 5.** Find mean, variance, standard deviation, and the standardized value of 5.`,s:[r`Mean: $(1+3+3+5)/4=12/4=3$.`,r`Distances: $-2,0,0,2$. They add to 0, so the mean is right.`,r`Squares: $4,0,0,4$. Sum 8. Divide by $N-1=3$: $s^2=8/3\approx2.67$.`,r`Root: $s\approx1.63$. Without a calculator: $1.6^2=2.56$ and $1.7^2=2.89$, so it is between them.`,r`Standardize 5: $z=(5-3)/1.63\approx1.2$. So 5 is a bit more than one typical step above the middle.`]},
 {q:r`**A new point must use the old numbers.** Training data has $\mu=50$ and $s=4$. A new customer has $x=44$. What does the model see?`,s:[r`We never recompute $\mu$ and $s$ with the new point. The model learned with the old ones.`,r`$z=(44-50)/4=-1.5$.`,r`Meaning: one and a half typical steps below the training average.`]}],
 py:`import numpy as np
@@ -102,7 +101,6 @@ The length (norm) of a vector is its distance from the origin: $\lVert(3,4)\rVer
 ### Units matter
 
 Put size in cm² instead of m², and the size gap becomes 10 000 times larger. It then decides everything, and "rooms" stops mattering. This is why we usually **standardize the columns before we measure distance**.`,
-read:['Course book, chapter 4.3 (measures of distance)','<a href="https://www.3blue1brown.com/lessons/vectors/">3Blue1Brown: Vectors, as text with pictures</a>'],
 worked:[{q:r`**Distances between $x=(2,-1,4)$ and $y=(5,-1,0)$.**`,s:[r`Gaps: $|2-5|=3$, $|-1-(-1)|=0$, $|4-0|=4$.`,r`$d_1=3+0+4=7$.`,r`$d_2=\sqrt{9+0+16}=\sqrt{25}=5$.`,r`$d_\infty=\max(3,0,4)=4$. Check: $7\ge5\ge4$, as it must be.`]},
 {q:r`**Who is closest?** Me: $(0,0)$. A: $(3,3)$. B: $(0,4)$. C: $(0,5)$. Rank A, B, C for each distance.`,s:[r`$d_1$: A = 6, B = 4, C = 5. Order: B, C, A.`,r`$d_2$: A = $\sqrt{18}\approx4.2$, B = 4, C = 5. Order: B, A, C.`,r`$d_\infty$: A = 3, B = 4, C = 5. Order: A, B, C.`,r`Same points, three different orders. The choice of distance is a modelling choice. Points on the diagonal look far for $d_1$ and near for $d_\infty$.`]}],
 py:`import numpy as np
@@ -154,7 +152,6 @@ Then divide by its length first. $v=(3,4)$ has length 5, so the unit direction i
 ### Two directions at once
 
 Take two unit vectors at a right angle to each other, $v_1$ and $v_2$ ("orthonormal"). Then $b_1=x\cdot v_1$ and $b_2=x\cdot v_2$ are simply the **new coordinates** of the point on turned axes. Nothing is lost: $x=b_1v_1+b_2v_2$. Keep only $b_1$, and you have squeezed two numbers into one. That is PCA, almost.`,
-read:['Course book, chapter 3.1 (projections and subspaces)'],
 worked:[{q:r`**Project $x=(7,1)$ onto the direction of $(3,4)$.**`,s:[r`Length of $(3,4)$: $\sqrt{9+16}=5$. Unit vector: $v=(0.6,0.8)$.`,r`Shadow position: $b=7\cdot0.6+1\cdot0.8=4.2+0.8=5$.`,r`Shadow point: $b\,v=5\cdot(0.6,0.8)=(3,4)$.`,r`Check: the leftover $x-bv=(4,-3)$ must be at a right angle to $v$: $4\cdot0.6-3\cdot0.8=0$. Good.`]},
 {q:r`**New axes.** $v_1=(0.6,0.8)$ and $v_2=(-0.8,0.6)$. A point has new coordinates $b=(2,-1)$. Where is it?`,s:[r`Go 2 steps along $v_1$ and $-1$ step along $v_2$.`,r`$2(0.6,0.8)-1(-0.8,0.6)=(1.2+0.8,\;1.6-0.6)=(2,1)$.`,r`Check by going back: $(2,1)\cdot v_1=1.2+0.8=2$, and $(2,1)\cdot v_2=-1.6+0.6=-1$.`]}],
 py:`import numpy as np
@@ -209,7 +206,6 @@ Most arrows change direction when the matrix moves the plane. A few stay on thei
 ### The identity and the inverse
 
 $I$ has ones on the diagonal and does nothing: $Ix=x$. The inverse $A^{-1}$ undoes $A$. For columns that are unit vectors at right angles, $V^\top V=I$, so turning back is as easy as transposing.`,
-read:['<a href="https://www.3blue1brown.com/lessons/linear-transformations/">3Blue1Brown: Linear transformations, as text</a>','<a href="https://www.3blue1brown.com/lessons/eigenvalues/">3Blue1Brown: Eigenvectors and eigenvalues, as text</a>'],
 worked:[{q:r`**One layer of a network.** $W=\begin{pmatrix}1&-2\\3&0\end{pmatrix}$, $x=\begin{pmatrix}2\\3\end{pmatrix}$, bias $b=\begin{pmatrix}1\\-1\end{pmatrix}$. Find $Wx+b$.`,s:[r`Row 1: $1\cdot2+(-2)\cdot3=2-6=-4$.`,r`Row 2: $3\cdot2+0\cdot3=6$.`,r`Add the bias: $(-4+1,\;6-1)=(-3,5)$.`]},
 {q:r`**Sizes.** $X$ has 200 people and 5 features. $V$ holds 2 directions as columns. Which product gives the new coordinates of all people, and what size is it?`,s:[r`$X$ is $200\times5$. Each direction has 5 numbers, so $V$ is $5\times2$.`,r`$XV$: $(200\times5)(5\times2)$. The inner numbers agree. The result is $200\times2$.`,r`Each row holds one person's two new coordinates. $VX$ would be $(5\times2)(200\times5)$, which does not exist.`]}],
 py:`import numpy as np
@@ -270,7 +266,6 @@ $$\ln(ab)=\ln a+\ln b\qquad \ln\frac ab=\ln a-\ln b\qquad \ln a^k=k\ln a\qquad e
 Two things matter for machine learning. First, $\ln$ keeps the order: if $a>b$, then $\ln a>\ln b$. So the $w$ that makes a probability largest also makes its log largest. Second, it turns a long product of small probabilities into a sum, which is much easier to handle.
 
 Useful for later: $e^{\frac12\ln 3}=\sqrt3$. A half in front of a log is a square root.`,
-read:['<a href="https://www.3blue1brown.com/">3Blue1Brown</a> has more on e if you are curious'],
 worked:[{q:r`**Match without drawing.** $f(x)=2-\max(0,\,1-x)$. What does it look like?`,s:[r`Where is the kink? $1-x=0$ at $x=1$.`,r`To the right of 1: $1-x$ is negative, so the max is 0 and $f=2$. Flat.`,r`To the left: at $x=0$, $f=2-1=1$. At $x=-1$, $f=2-2=0$. It rises towards the kink.`,r`So: a line going up with slope 1, and flat at height 2 from $x=1$ on.`]},
 {q:r`**Logs without a calculator.** Simplify $e^{-\frac12\ln 9}$ and $\ln\frac{1}{e^2}$.`,s:[r`$-\frac12\ln9=\ln 9^{-1/2}=\ln\frac13$.`,r`So $e^{\ln(1/3)}=\frac13$.`,r`$\ln\frac{1}{e^2}=\ln e^{-2}=-2$.`]}],
 explain:[['How do you find the kink of max(0, w₀ + w₁x)?',r`Set the inside to zero: $x=-w_0/w_1$. On one side the inside is negative and the output is 0. On the other it is a straight line. The sign of $w_1$ says which side is alive: positive means the right side.`],['Why do machine learning people love logs?',r`Probabilities of many points are multiplied, and the product becomes extremely small. The log turns it into a sum of ordinary numbers. The best parameters stay the same, because the log keeps the order.`]],

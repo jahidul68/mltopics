@@ -1,6 +1,6 @@
 const r=String.raw;
 module.exports=[{id:'t2',part:1,min:30,title:'Nearest neighbours (KNN)',tag:'Ask the people who live next door',need:['b2','b1'],
-why:r`The simplest idea in machine learning: to guess something about a new point, look at the points closest to it. No training, no formula. And still it shows all the big questions of the course: what does "close" mean, how flexible should a model be, and how do we test it honestly?`,
+why:r`The simplest idea in machine learning: to guess something about a new point, look at the points closest to it. No training, no formula. And still it shows all the big questions of machine learning: what does "close" mean, how flexible should a model be, and how do we test it honestly?`,
 can:['classify a point by hand with K neighbours','explain what K does to the boundary, with bias and variance','see how the distance and the scaling change the answer','do leave-one-out with a distance table'],
 watch:[{v:'HVXime0nQeI',t:'K-nearest neighbors, clearly explained',by:'StatQuest',look:'the last minute: what goes wrong with a very small and a very large K.'}],
 learn:r`### The method
@@ -46,7 +46,6 @@ To test KNN honestly, hide one point, classify it with the others, and compare w
 ### Error rate and accuracy
 
 Accuracy = right predictions / all predictions. Error rate = 1 − accuracy. A **confusion matrix** counts how often each true class got each predicted class.`,
-read:['Course book, chapter 12','Course book, chapter 4.3 for distances'],
 worked:[{q:r`**By hand.** Training: A(2,3) red, B(4,3) green, C(1,4) green, D(6,2) red, E(2,6) red. New point $(2,2)$, distance $d_1$. Classify with $K=1$, $3$ and $5$.`,s:[r`Distances: A $0+1=1$. B $2+1=3$. C $1+2=3$. D $4+0=4$. E $0+4=4$.`,r`Sorted: A (red), B (green), C (green), D (red), E (red).`,r`$K=1$: red. $K=3$: one red, two green, so **green**. $K=5$: three red, two green, so **red** again.`,r`The answer went red, green, red. K is not a detail. And $K=5=N$ only tells you that red is the bigger class.`]},
 {q:r`**Leave-one-out.** Distances between four points: P1–P2 = 2, P1–P3 = 5, P1–P4 = 6, P2–P3 = 3, P2–P4 = 7, P3–P4 = 1. Classes: P1 blue, P2 blue, P3 red, P4 red. Error for $K=1$? For $K=3$?`,s:[r`$K=1$. P1: nearest P2 (2), blue, right. P2: nearest P1 (2), blue, right. P3: nearest P4 (1), red, right. P4: nearest P3, red, right. Error 0.`,r`$K=3$. Each point has only 3 others, so all of them vote.`,r`P1 sees blue, red, red: red. Wrong. The same happens to every point, because its own class always has only 1 voter left.`,r`Error 4 out of 4. Leaving a point out makes its own class smaller. With small data and large $K$ this can turn everything around.`]}],
 py:`import numpy as np
