@@ -1,5 +1,5 @@
 // Keeps the site usable without internet.
-const C='ml0-3369a97432',F=['./','index.html','manifest.webmanifest','icon.svg','icon.png'];
+const C='ml0-c549f341dd',F=['./','index.html','manifest.webmanifest','icon.svg','icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ml0-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
