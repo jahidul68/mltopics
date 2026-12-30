@@ -64,7 +64,7 @@ from sklearn.neural_network import MLPRegressor
 rng = np.random.default_rng(0)
 x = np.linspace(-3, 3, 60)[:, None]; y = np.sin(2 * x[:, 0])
 for seed in range(3):
-    m = MLPRegressor((6,), activation="tanh", solver="lbfgs", max_iter=3000, random_state=seed)
+    m = MLPRegressor(hidden_layer_sizes=(6,), activation="tanh", solver="lbfgs", max_iter=3000, random_state=seed)
     print(seed, round(((m.fit(x, y).predict(x) - y) ** 2).mean(), 4))  # same data, other valley`,
 explain:[['What is backpropagation, in four sentences?',r`We run the network forward and measure the error. Then we go backwards from the error and ask at every step how much the thing before it contributed. Multiplying these effects along the path gives the slope for each weight. With the slopes, gradient descent changes all weights a little.`],['Two friends train the same network on the same data and get different errors. Is there a mistake?',r`Not necessarily. They started from different random weights, so they rolled into different valleys. That is why people train several times and keep the best on validation data.`]],
 quiz:[

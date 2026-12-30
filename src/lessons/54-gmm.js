@@ -75,7 +75,7 @@ x = np.r_[rng.normal(0, 1, 200), rng.normal(5, .7, 100)][:, None]; rng.shuffle(x
 train, test = x[:200], x[200:]
 for k in (1, 2, 3, 10, 40):
     m = GaussianMixture(k, random_state=0, n_init=3).fit(train)
-    print(k, "train", m.score(train).round(2), "test", m.score(test).round(2))`,
+    print(k, "train", round(m.score(train), 2), "test", round(m.score(test), 2))`,
 explain:[['Explain the E-step and the M-step with people and teams.',r`E: each person says how much they feel they belong to each team, for example 70% and 30%. M: each team moves its meeting point to the average place of its members, where a 30% member counts 30%. Then the people are asked again, and so on.`],['Why can you choose K with test data for a GMM, but not for k-means?',r`A GMM gives a probability density for any new point, so it can be punished for being too narrow: new points between the peaks get a low density. The k-means cost only measures the distance to the nearest centre, which also shrinks for new points when K grows.`]],
 quiz:[
 {k:'x',q:r`Two weighted curves $w_k\mathcal N(\dots)$ are drawn, with the weights **already included**. What is the responsibility of the orange group at $x=2$?

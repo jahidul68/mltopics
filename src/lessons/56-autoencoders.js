@@ -62,7 +62,7 @@ rng = np.random.default_rng(0)
 t = rng.uniform(-2, 2, 400)
 X = np.c_[t, t**2] + .05 * rng.normal(size=(400, 2)); X = (X - X.mean(0)) / X.std(0)
 p = PCA(1).fit(X); print("PCA loss", ((X - p.inverse_transform(p.transform(X)))**2).sum(1).mean().round(3))
-ae = MLPRegressor((20, 1, 20), activation="tanh", solver="lbfgs", max_iter=5000, random_state=3).fit(X, X)
+ae = MLPRegressor(hidden_layer_sizes=(20, 1, 20), activation="tanh", solver="lbfgs", max_iter=5000, random_state=3).fit(X, X)
 print("autoencoder loss", ((X - ae.predict(X))**2).sum(1).mean().round(3))`,
 explain:[['Why does the bottleneck matter?',r`Without it, the network can simply pass the input through. A narrow code cannot hold everything, so the network must find the patterns that many inputs share and keep only those.`],['In what way is PCA an autoencoder, and what can a neural one do that PCA cannot?',r`PCA encodes with $V^\top(x-\mu)$, decodes with $\mu+Vz$, and has the smallest squared error of all linear ways. A neural one can bend, so it can follow a curved sheet with fewer codes.`],['Why do we fit a density to the codes before we generate?',r`The decoder only works well where training codes were. A density tells us which codes are typical, so we sample there and not in an empty corner.`]],
 quiz:[
