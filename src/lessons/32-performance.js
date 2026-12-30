@@ -26,7 +26,7 @@ Looking for a disease or fraud, where missing one is terrible: you want high **r
 A classifier gives a **score**, for example $p(y=1\mid x)$. You choose the **threshold**: positive if score > $t$. Low $t$: many alarms, so TPR and FPR are both high. High $t$: few alarms, both low.
 
 @w roc
-@try Slide the threshold from far right to far left, and follow the black dot. Then set the distance to 0, then to 3. What happens to the green curve? Then try −1.
+@try Slide the threshold from far right to far left, and follow the big dot. Then set the distance to 0, then to 3. What happens to the green curve? Then try −1.
 
 ### The ROC curve
 
