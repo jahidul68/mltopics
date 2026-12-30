@@ -41,7 +41,7 @@ $$N_k=\sum_ip(z_i{=}k\mid x_i)\qquad w_k=\frac{N_k}{N}\qquad\mu_k=\frac1{N_k}\su
 and $\Sigma_k$ is the weighted covariance around the new centre. $N_k$ is "how many points belong to $k$", counted in fractions.
 
 @w em
-@try Go step by step and watch the log-likelihood. It never falls. How much does the purple zone in the middle change?
+@try Go step by step and watch the log-likelihood. It never falls. Which dots in the middle keep a mixed colour?
 
 The likelihood never goes down. But EM can stop in a **local** maximum, so use several starts.
 

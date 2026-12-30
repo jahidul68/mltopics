@@ -40,7 +40,7 @@ Each step includes the ones before it, so a ratio column is also interval. The t
 
 Cut the axis in bins, and count. Look for four things: where is the top (the **mode**), how many tops, which side has the long tail, and are there gaps?
 
-The tail gives the name: **right-skewed** has its long tail to the right. Then the few huge values pull the mean to the right: mode < median < mean.
+The tail gives the name: **right-skewed** has its long tail to the right. Then the few huge values pull the mean to the right, and usually mode < median < mean.
 
 @w stdhist
 @try Pick "right tail". Change stretch and shift. The blue picture changes, and the orange one never does. Now pick "left tail" and compare the orange pictures only.

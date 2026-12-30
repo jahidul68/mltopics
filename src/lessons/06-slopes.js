@@ -15,7 +15,7 @@ You need only a few: $(x^2)'=2x$, $(ax+b)'=a$, $\left((x-3)^2\right)'=2(x-3)$.
 
 ### Many weights: the gradient
 
-With two weights, there is one slope for each. Put them in a vector: $\nabla E=\left(\frac{\partial E}{\partial w_1},\frac{\partial E}{\partial w_2}\right)$. This arrow points in the direction where $E$ goes **up** fastest. So we go the opposite way.
+With two weights, there is one slope for each. Put them in a vector: $\nabla E=\left(\frac{\partial E}{\partial w_1},\frac{\partial E}{\partial w_2}\right)$. The curly $\partial$ only means "the slope when you move this one weight and keep the others still". The arrow $\nabla E$ points in the direction where $E$ goes **up** fastest. So we go the opposite way.
 
 ### Gradient descent
 

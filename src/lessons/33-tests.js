@@ -55,7 +55,7 @@ $$p=2\cdot P\left(\text{at most }\min(n_{12},n_{21})\text{ heads in }n_{12}+n_{2
 
 ### Two regression models: paired t-test
 
-There is no "right or wrong", but a loss for each point. Take the difference per point, $z_i=\text{loss}_A(i)-\text{loss}_B(i)$. The mean $\bar z$ estimates the difference in error. Its uncertainty is $\tilde\sigma=\frac{s_z}{\sqrt n}$, and we use Student's t-distribution with $n-1$ degrees of freedom. Negative $\bar z$ means that A has the smaller loss. "Paired" matters: hard points are hard for both models, and the difference removes that.
+There is no "right or wrong", but a loss for each point. Take the difference per point, $z_i=\text{loss}_A(i)-\text{loss}_B(i)$. The mean $\bar z$ estimates the difference in error. Its uncertainty is $\tilde\sigma=\frac{s_z}{\sqrt n}$, and we use Student's t-distribution with $n-1$ degrees of freedom. (That is a bell curve with slightly heavier tails. The fewer points you have, the heavier they are. A program gives you the numbers.) Negative $\bar z$ means that A has the smaller loss. "Paired" matters: hard points are hard for both models, and the difference removes that.
 
 ### What exactly did you prove?
 
