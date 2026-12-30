@@ -48,8 +48,8 @@ function wire(a,l){
  $$('.eb',a).forEach((e,i)=>{const t=$('textarea',e),k=l.id+i;t.value=S.notes[k]||'';t.oninput=()=>{S.notes[k]=t.value;save()};$('button',e).onclick=()=>{const x=$('.ans',e);x.hidden=!x.hidden;$('button',e).textContent=x.hidden?'Compare with my explanation':'Hide explanation'}})}
 const KIND={b:'Check',t:'Theory: which statement holds?',x:'Twisted: the question is turned around'};
 function quiz(id,cb,exam){const q=DATA.q[id],box=el('div',{class:'qz prose'}),prev=!exam&&S.q[id];
- if(!exam)box.append(el('div',{class:'kind'},KIND[q.k]));box.append(el('div',{html:q.q}));wireFig(box);
- const ord=prev&&prev.ord?prev.ord:shuffle(q.o.map((_,i)=>i)),bs=ord.map(i=>el('button',{class:'op',html:q.o[i][0]}));bs.forEach(b=>box.append(b));const v=el('p',{class:'verdict','aria-live':'polite'});box.append(v);
+ if(!exam)box.append(el('div',{class:'kind'},KIND[q.k]));box.append(el('div',{html:q.q}));
+ const ord=prev&&prev.ord?prev.ord:shuffle(q.o.map((_,i)=>i)),bs=ord.map(i=>el('button',{class:'op',html:q.o[i][0]}));bs.forEach(b=>box.append(b));wireFig(box);const v=el('p',{class:'verdict','aria-live':'polite'});box.append(v);
  const show=pick=>{bs.forEach((b,k)=>{const i=ord[k];b.disabled=true;b.classList.add(i===0?'ok':i===pick?'no':'dim');b.append(el('span',{class:'r',html:(i===0?'<b>Right.</b> ':'<b>Not this.</b> ')+q.o[i][1]}))});v.textContent=pick===0?'Correct.':pick<0?'You left this one.':'Not yet. The green one is right; read why yours fails.';v.classList.add(pick===0?'g':'b')};
  if(prev)show(prev.p);else bs.forEach((b,k)=>b.onclick=()=>{const i=ord[k];if(exam){bs.forEach(x=>x.style.outline='');if(exam.a[id]===i){delete exam.a[id];b.removeAttribute('aria-pressed')}else{exam.a[id]=i;bs.forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true');b.style.outline='3px solid var(--c1)'}cb&&cb();return}
   S.q[id]={p:i,ok:i===0?1:0,ord,t:Date.now()};if(i===0){if(S.wrong)delete S.wrong[id]}else(S.wrong=S.wrong||{})[id]=1;save();show(i);cb&&cb(i===0)});
