@@ -48,7 +48,6 @@ Visualization in 2D or 3D. It is not a general tool for making features: there i
 | way back | yes | yes (decoder) | no |
 | solution | formula (SVD) | gradient descent | gradient descent |
 | axes | sorted by variance | no order | no meaning |`,
-read:['<a href="https://distill.pub/2016/misread-tsne/">Distill: How to use t-SNE effectively</a>. Play with it, it is the best page on this topic.'],
 worked:[{q:r`**Neighbour chances.** Point 1 is at distance 1 from point 2, distance 1 from point 3, and distance 3 from point 4. $2\sigma^2=1$. Find $p_{2\mid1}$ and $p_{4\mid1}$.`,s:[r`Squared distances 1, 1, 9. Numbers $e^{-1},e^{-1},e^{-9}$.`,r`$p_{2\mid1}=\frac{e^{-1}}{2e^{-1}+e^{-9}}\approx\frac12$, since $e^{-9}$ is almost nothing.`,r`$p_{4\mid1}=\frac{e^{-9}}{2e^{-1}+e^{-9}}\approx\frac12e^{-8}\approx0.0002$.`,r`Three times the distance is not "a third as likely", but thousands of times less.`]}],
 py:`from sklearn.datasets import load_digits
 from sklearn.manifold import TSNE

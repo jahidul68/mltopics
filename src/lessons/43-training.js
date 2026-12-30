@@ -56,7 +56,6 @@ How many units, which λ, which activation? Cross-validation decides. The traini
 | cost falls extremely slowly | η too small |
 | training low, validation high | overfitting |
 | both high | too small a network, or stuck |`,
-read:['Course book, chapter 15.2','<a href="https://www.3blue1brown.com/lessons/gradient-descent/">3Blue1Brown: Gradient descent, as text</a>'],
 worked:[{q:r`**Backpropagation by hand.** One input, one ReLU unit, linear output: $\hat y=v\cdot\text{ReLU}(wx)$. Now $x=2$, $w=1$, $v=3$, target $y=4$, cost $E=(\hat y-y)^2$. Find both slopes, and do a step with $\eta=0.01$.`,s:[r`Forward: $h=\text{ReLU}(2)=2$, $\hat y=6$, $E=4$.`,r`Error to output: $\frac{\partial E}{\partial\hat y}=2(\hat y-y)=4$.`,r`Output to $v$: $h=2$. So $\frac{\partial E}{\partial v}=4\cdot2=8$.`,r`Output to $h$: $v=3$. $h$ to $w$: $x=2$ (the unit is alive). So $\frac{\partial E}{\partial w}=4\cdot3\cdot2=24$.`,r`Step: $v=3-0.08=2.92$, $w=1-0.24=0.76$. New output $2.92\cdot1.52\approx4.44$, closer to 4.`]},
 {q:r`**Which path?** From the same start, one path goes smoothly to the nearest valley. One zigzags. One swings past the valley and curls back. Match: (a) momentum, (b) large step, (c) small step.`,s:[r`Smooth to the nearest valley: small step (c).`,r`Zigzag from side to side, with corners: each step jumps over the valley floor: large step (b).`,r`Swinging past in a curve and coming back: it has speed: momentum (a).`]}],
 py:`import numpy as np

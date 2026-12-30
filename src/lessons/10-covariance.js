@@ -42,7 +42,6 @@ The multivariate normal $\mathcal N(x\mid\mu,\Sigma)$ is a hill over the plane. 
 - $\rho=0$ does **not** mean "no connection". Points on a U-shape can have $\rho=0$.
 - $\rho$ does not say how steep the line is. A nearly flat line can have $\rho=1$.
 - $\rho$ does not say what causes what.`,
-read:['Course book, chapter 4.1 (covariance and correlation) and 6.3 (multivariate normal)'],
 worked:[{q:r`**By hand.** Points $(1,2),(2,4),(3,3),(6,7)$.`,s:[r`Means: $\mu_x=12/4=3$ and $\mu_y=16/4=4$.`,r`Distances in x: $-2,-1,0,3$. In y: $-2,0,-1,3$.`,r`Products: $4,0,0,9$. Sum 13, divided by 3: cov $\approx4.33$.`,r`Squares in x: $4+1+0+9=14$, in y: $4+0+1+9=14$. Both variances are $14/3$.`,r`$\rho=\frac{13/3}{14/3}=\frac{13}{14}\approx0.93$. The $N-1$ cancels. Strongly up together.`]},
 {q:r`**From picture to matrix.** A cloud is centred at (0,0). It reaches about ±4 in $x_1$, about ±2 in $x_2$ (about 95% of the points), and leans down to the right. Which $\Sigma$ is plausible?`,s:[r`±2σ covers about 95%. So $\sigma_1\approx2$, $\sigma_2\approx1$.`,r`Diagonal: $4$ and $1$.`,r`Leans down: off-diagonal negative. It must be between $-2$ and 0, because $|\mathrm{cov}|\le\sigma_1\sigma_2=2$.`,r`For example $\begin{pmatrix}4&-1.5\\-1.5&1\end{pmatrix}$, with correlation $-0.75$.`]}],
 py:`import numpy as np

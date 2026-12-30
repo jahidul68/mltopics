@@ -37,7 +37,6 @@ $$\text{MI}=H(Z)+H(Q)-H(Z,Q)\qquad\text{NMI}=\frac{\text{MI}}{\sqrt{H(Z)\,H(Q)}}
 NMI is 1 when the groupings are the same up to names, and 0 when they are independent.
 
 All three do not care about the names of the groups. All three are 1 for a perfect match.`,
-read:['Course book, chapter 18.4 and 5.5 (information theory)'],
 worked:[{q:r`**With a table of pairs.** Points A, B, C, D. $Z=(1,1,2,2)$. $Q=(1,1,1,2)$.`,s:[r`Six pairs.
 
 | pair | Z | Q | same? |

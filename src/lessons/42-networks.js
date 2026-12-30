@@ -64,7 +64,6 @@ Exchange hidden units 1 and 2 *together with all their weights*, and the functio
 ### More layers
 
 "Deep" means that the output of one layer is the input of the next. Compute layer by layer, left to right. The recipe never changes: *weighted sum, bend, next*.`,
-read:['Course book, chapter 15.1 and 15.3','<a href="https://mlu-explain.github.io/neural-networks/">MLU-Explain: Neural networks</a>'],
 worked:[{q:r`**Forward pass.** $x=(2,-1)$. ReLU hidden units, linear output.
 Unit 1: bias 1, weights $(1,2)$. Unit 2: bias 0, weights $(-1,1)$. Unit 3: bias −1, weights $(2,0)$.
 Output: bias 3, weights $(4,5,-1)$.`,s:[r`Unit 1: $1+2-2=1$. ReLU: 1.`,r`Unit 2: $0-2-1=-3$. ReLU: 0. Its output weight 5 plays no role here.`,r`Unit 3: $-1+4+0=3$. ReLU: 3.`,r`Output: $3+4\cdot1+5\cdot0-1\cdot3=4$.`]},

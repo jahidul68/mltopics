@@ -27,7 +27,7 @@ And if you test 20 useless ideas at the 5% level, you should expect about one to
 
 ### One classifier
 
-$n$ test points, $m$ right. Each is a coin flip with unknown chance $\theta$. The course uses the **Jeffreys interval**: after seeing the data, $\theta$ follows a Beta distribution with $a=m+\frac12$, $b=n-m+\frac12$. The estimate is $\hat\theta=\frac{a}{a+b}=\frac{m+\frac12}{n+1}$, and the interval cuts off $\alpha/2$ on each side.
+$n$ test points, $m$ right. Each is a coin flip with unknown chance $\theta$. A good and simple choice is the **Jeffreys interval**: after seeing the data, $\theta$ follows a Beta distribution with $a=m+\frac12$, $b=n-m+\frac12$. The estimate is $\hat\theta=\frac{a}{a+b}=\frac{m+\frac12}{n+1}$, and the interval cuts off $\alpha/2$ on each side.
 
 ### Two classifiers: McNemar
 
@@ -60,7 +60,6 @@ There is no "right or wrong", but a loss for each point. Take the difference per
 ### What exactly did you prove?
 
 **Setup I**: the training set is fixed. The conclusion is about *these two trained models*. **Setup II**: the training set is random too. The conclusion is about the *methods*, trained on any dataset of this size. That is stronger, and needs many rounds of cross-validation. A result from setup I does not automatically hold for a new training set.`,
-read:['Course book, chapter 11 (11.1 to 11.3)'],
 worked:[{q:r`**Make the table.** Ten test points. ✓ = right.
 A: ✓ ✓ ✓ ✗ ✓ ✓ ✗ ✓ ✓ ✗
 B: ✓ ✗ ✓ ✓ ✗ ✓ ✗ ✗ ✓ ✗
