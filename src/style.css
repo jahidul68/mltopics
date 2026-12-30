@@ -108,3 +108,4 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700;padding:8px 0}
 .vis+.ctl label{min-height:34px}
 .wid>svg.pl0{max-height:30svh}
 @container (min-width:600px){.wg{row-gap:10px}.vis+.ctl{gap:2px}}
+@media(max-width:360px){.wid td,.wid th{padding-inline:3px}.wid td .btn{padding-inline:8px!important}}
