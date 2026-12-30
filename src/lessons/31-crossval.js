@@ -2,7 +2,7 @@ const r=String.raw;
 module.exports=[{id:'t8',part:3,min:40,title:'Overfitting and cross-validation',tag:'Never grade a student on the questions they practised',need:['t2','t7'],
 why:r`A student who has memorized the answers gets 100% on the practice test, and fails the real one. Models do the same. So we always ask: **how good is it on data it has never seen?** Cross-validation is the honest way to answer, and to choose between models without fooling yourself.`,
 can:['tell apart training error, test error and generalization error','do hold-out, K-fold, leave-one-out and two-level cross-validation','count how many models are trained','say which error you may report, and why'],
-watch:[{v:'fSytzGwwBVw',t:'Machine learning fundamentals: cross validation',by:'StatQuest',look:'each block gets one turn as the test block.'},{v:'37NIM3RSMz4',t:'A gentle introduction to nested cross-validation',by:'YouTube',look:'the inner loop chooses, the outer loop judges.'}],
+watch:[{v:'fSytzGwwBVw',t:'Machine learning fundamentals: cross validation',by:'StatQuest',look:'each block gets one turn as the test block.'},{v:'37NIM3RSMz4',t:'A gentle introduction to nested cross-validation',by:'Ploomber',look:'the inner loop chooses, the outer loop judges.'}],
 learn:r`### Three errors
 
 - **Training error**: on the data used for fitting. Goes down when the model gets more flexible, always.

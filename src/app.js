@@ -42,7 +42,7 @@ function lesson(m,id){const l=byId[id];if(!l)return home(m);curLesson=l;const i=
  const nx=L[i+1];m.append(el('div',{class:'row',style:`--line:var(--l${nx?nx.part:6})`},i?el('a',{class:'btn ghost',href:'#/l/'+L[i-1].id},'Previous stop'):null,el('a',{class:'btn',href:nx?'#/l/'+nx.id:'#/boss'},nx?'Next: '+nx.title:'To the boss round')));pips()}
 function wire(a,l){
  $$('[data-w]',a).forEach(w=>{try{W[w.dataset.w](w,w.dataset.o||'')}catch(e){console.error(w.dataset.w,e);w.textContent='This drawing could not load.'}});
- $$('.vid',a).forEach(v=>{const b=$('.fr',v),im=$('img',v);if(im){im.onerror=()=>{im.remove();$('.off',v).textContent='No internet right now. The text below works without the video.'}}
+ $$('.vid',a).forEach(v=>{const b=$('.fr',v),im=$('img',v);if(im){im.onerror=()=>{im.remove();const f=$('.off',v);if(f)f.textContent='No internet right now. The text below works without the video.'}}
   b.onclick=()=>{const f=el('div',{class:'fr'},el('iframe',{src:`https://www.youtube-nocookie.com/embed/${v.dataset.v}?autoplay=1&rel=0`,allow:'autoplay; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin',title:v.dataset.t}));b.replaceWith(f)}});
  $$('.work',a).forEach(w=>{const st=$$('.st',w),b=$('button',w);let n=0;b.onclick=()=>{if(n<st.length)st[n++].hidden=false;b.textContent=n<st.length?`Show step ${n+1} of ${st.length}`:'All steps shown';b.disabled=n>=st.length}});
  $$('.eb',a).forEach((e,i)=>{const t=$('textarea',e),k=l.id+i;t.value=S.notes[k]||'';t.oninput=()=>{S.notes[k]=t.value;save()};$('button',e).onclick=()=>{const x=$('.ans',e);x.hidden=!x.hidden;$('button',e).textContent=x.hidden?'Compare with my explanation':'Hide explanation'}})}

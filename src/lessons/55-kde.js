@@ -2,7 +2,7 @@ const r=String.raw;
 module.exports=[{id:'t19',part:5,min:30,title:'Kernel density and anomaly detection',tag:'A small hill of sand on every data point',need:['b9','t8'],
 why:r`Which card payments look strange? To answer, you need to know where *normal* payments live. The simplest way: pour a small hill of sand on every past payment. Where hills overlap, the sand is high. A new payment that lands where there is almost no sand is suspicious. This is kernel density estimation, and it has only one knob: the width of the hills.`,
 can:['compute a KDE value by hand','read σ and N from a curve','explain and use the leave-one-out density','find outliers with KDE, GMM and nearest neighbours'],
-watch:[{v:'6sGOMbC5xdE',t:'Kernel density estimation, explained',by:'YouTube',look:'the sum of small bells, and what the bandwidth does.'}],
+watch:[{v:'6sGOMbC5xdE',t:'Kernel density estimation, explained',by:'DataMListic',look:'the sum of small bells, and what the bandwidth does.'}],
 learn:r`### The formula is the picture
 
 $$p(x)=\frac1N\sum_{i=1}^N\mathcal N(x\mid x_i,\sigma^2)$$
