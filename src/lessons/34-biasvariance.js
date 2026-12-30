@@ -18,6 +18,8 @@ The noise cannot be removed by any model. The other two you can trade.
 - Stiff model (a flat line, KNN with a huge $K$, a tree with one question): high bias, low variance.
 - Flexible model (a polynomial of degree 9, 1-NN, a fully grown tree): low bias, high variance.
 
+> One word, two meanings. The **bias** here is an error: being wrong on average. The **bias weight** $w_0$ in a model is just the starting height. They have nothing to do with each other.
+
 More training data lowers the variance. It does not repair bias: a straight line stays straight.
 
 ### Regularization
@@ -30,7 +32,7 @@ The first part says "fit the data". The second says "keep the weights small". La
 
 - $\lambda=0$: ordinary least squares.
 - Larger $\lambda$: smaller weights, stiffer curve, more bias, less variance.
-- $\lambda\to\infty$: all weights go to 0, and only the bias $w_0$ is left. The prediction is a constant, the mean of $y$.
+- $\lambda\to\infty$: all weights go to 0, and only the starting height $w_0$ is left. The prediction is a constant, the mean of $y$.
 
 @w ridge
 @try Start at the far left and move λ slowly to the right. Three things to watch: does the training error ever go down? Does ‖w‖ ever go up? Where is the test error lowest?

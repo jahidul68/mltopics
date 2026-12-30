@@ -18,7 +18,7 @@ Put a line through the middle of the cloud. Drop every point onto it at a right 
 
 1. Subtract the mean of each column: $\tilde X=X-\mu$. **Always.** Otherwise the line would have to go through the origin instead of the middle of the cloud.
 2. Optional: divide by the standard deviation. Do it when the units differ. Without it, the column with the largest numbers becomes PC1 all alone.
-3. Compute the SVD: $\tilde X=U\Sigma V^\top$.
+3. Compute the SVD (singular value decomposition): $\tilde X=U\Sigma V^\top$. It is a standard calculation that every program can do for you. You only need to read the answer. (This $\Sigma$ is a table with numbers on the diagonal. It is **not** the covariance matrix, which has the same letter.)
 
 What the three parts mean:
 
