@@ -24,6 +24,9 @@ For linear and logistic regression, the cost is one bowl. For a network it is no
 - there is **no formula** for the best weights;
 - starting with all weights equal is bad: all hidden units would get the same pushes and stay copies of each other.
 
+@w live
+@try Choose Spiral and press "Forget and learn again" three times. The result looks different every time, because the start is random. Then draw your own points and try to make it fail.
+
 @w paths
 @try Drag the start to the right of the hill, then to the left. Two valleys. Then set η = 0.4 and look at the zigzag. Then η = 0.05 and momentum 0.8.
 
