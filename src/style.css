@@ -104,7 +104,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:700;padding:8px 0}
 .vis svg.pl0{max-height:calc(var(--cap)*var(--s,1))}.vis canvas.live,.vis .neur{width:min(100%,calc(var(--cap)*.86));margin-inline:auto}.vis canvas.live{margin-top:0}
 .lesson{--st:67px}
 @container (min-width:600px){.wg{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:12px 26px;align-items:start}.vis{--cap:min(66svh,560px);grid-column:1;grid-row:1/span 3;top:calc(var(--st,0px) + 8px)}.wg>:not(.vis){grid-column:2}}
-@media(min-width:1040px){.lesson .wid,.pg .wid{width:min(960px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}.lesson .wid{padding:18px 20px}}
+@media(min-width:1040px){.lesson .wid{width:min(960px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}.lesson .wid{padding:18px 20px}}
 .vis+.ctl label{min-height:34px}
 .wid>svg.pl0{max-height:30svh}
 @container (min-width:600px){.wg{row-gap:10px}.vis+.ctl{gap:2px}}
