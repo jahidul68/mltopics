@@ -2,7 +2,7 @@ const r=String.raw;
 module.exports=[{id:'t20',part:5,min:35,title:'Representation learning and autoencoders',tag:'Say it shorter, then say it back',need:['t3','t13'],
 why:r`Explain a film to a friend in one sentence. If your friend can then retell the story, your sentence kept what matters. An **autoencoder** is trained in exactly this way: squeeze the input through a narrow gate, rebuild it on the other side, and learn from the difference. No labels needed: the input is its own answer.`,
 can:['describe encoder, code, decoder and loss','compute a code and a reconstruction by hand','explain how PCA is a linear autoencoder','say what the size of the code and the regularization do, and how to generate new data'],
-watch:[{v:'xFOnqNbCQ9o',t:'Autoencoders, explained',by:'YouTube',look:'the bottleneck in the middle: why a narrow code forces the network to find structure.'}],
+watch:[{v:'xFOnqNbCQ9o',t:'Autoencoders, explained',by:'DataMListic',look:'the bottleneck in the middle: why a narrow code forces the network to find structure.'}],
 learn:r`### What is a good representation?
 
 A **representation** is another description of the same thing. Good ones are **short** (few numbers), **faithful** (you can rebuild the original), **meaningful** (one number for the age, one for the smile) and **useful** for a later task.

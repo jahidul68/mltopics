@@ -64,7 +64,7 @@ sum:[r`Mean = equal share = balance point.`,r`Variance: square the distances, ad
 {id:'b2',part:0,min:20,title:'Vectors and three ways to measure distance',tag:'A row of data is a point in space',
 why:r`One person: height 180, weight 75, age 30. Write it as $(180, 75, 30)$ and you can treat that person as a **point in space**. Then "similar people" becomes "points that are close". That one trick makes nearest neighbours, clustering and PCA possible. But "close" can be measured in different ways, and the choice changes the answer.`,
 can:['read a data table as points and vectors','compute the distances d₁, d₂ and d∞ by hand','say what shape "all points at distance 1" has for each of them'],
-watch:[{v:'fNk_zzaMoSs',t:'Vectors, chapter 1 of Essence of linear algebra',by:'3Blue1Brown',look:'the switch between "arrow" and "list of numbers". You need both pictures.'},{v:'Xw49EnkM4ls',t:'Vector norms, explained',by:'YouTube',opt:1,look:'how the unit circle becomes a diamond or a square.'}],
+watch:[{v:'fNk_zzaMoSs',t:'Vectors, chapter 1 of Essence of linear algebra',by:'3Blue1Brown',look:'the switch between "arrow" and "list of numbers". You need both pictures.'},{v:'Xw49EnkM4ls',t:'Vector norms, explained',by:'DataMListic',opt:1,look:'how the unit circle becomes a diamond or a square.'}],
 learn:r`### A row is a point, a column is an axis
 
 | | rooms | size |

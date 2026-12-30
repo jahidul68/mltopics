@@ -2,7 +2,7 @@ const r=String.raw;
 module.exports=[{id:'t17',part:5,min:25,title:'Comparing two groupings: Rand, Jaccard, NMI',tag:'Do these two clusterings say the same thing?',need:['t15','b7'],
 why:r`You found 3 groups. The biologist says there are 4 species. How well do they agree? You cannot compare the numbers directly: your group "1" has nothing to do with species "1". The trick is to ask about **pairs**: "are these two together or apart?" That question has an answer in both groupings.`,
 can:['compute Rand and Jaccard by listing pairs','do it faster with a counting table','explain what normalized mutual information measures'],
-watch:[{v:'-UBChMttQOI',t:'Rand index for clustering validation, part 1',by:'YouTube',look:'every pair of points is one yes/no question.'}],
+watch:[{v:'-UBChMttQOI',t:'Rand index for clustering validation, part 1',by:'Computing For All',look:'every pair of points is one yes/no question.'}],
 learn:r`### Pairs
 
 With $N$ points there are $\frac{N(N-1)}{2}$ pairs. For each pair ask: together in $Z$? together in $Q$?
