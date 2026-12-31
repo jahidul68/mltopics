@@ -26,6 +26,6 @@ npm run build
 
 Then commit `index.html` and `sw.js` together with your change. Found a mistake? Open an issue.
 
-Made by [Jahid](https://jahidul68.github.io/).
+Made by [Md Jahidul Islam](https://jahidul68.github.io/).
 
 The linked videos, books and articles belong to their authors.

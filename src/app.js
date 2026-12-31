@@ -18,7 +18,7 @@ let curLesson=null;
 function pips(){if(!curLesson)return;const l=curLesson;$$('.pips a').forEach(a=>a.classList.toggle('on',!!(S.sec[l.id]||{})[a.dataset.s]));$$('[data-donebtn]').forEach(b=>{const on=!!(S.sec[l.id]||{})[b.dataset.donebtn];b.textContent=on?'Done. Undo?':b.dataset.label;b.classList.toggle('ghost',on)})}
 /* ---------- pages ---------- */
 // Who made the site. Put the address of their own website in url, and the name becomes a link.
-const MAKER={name:'Jahid',url:'https://jahidul68.github.io/'};
+const MAKER={name:'Md Jahidul Islam',url:'https://jahidul68.github.io/'};
 const maker=()=>MAKER.url?el('a',{href:MAKER.url,target:'_blank',rel:'noopener'},MAKER.name):el('b',{},MAKER.name);
 const nq=()=>Object.keys(DATA.q).length,nvid=()=>new Set(L.flatMap(l=>l.watch.map(v=>v[0]))).size,nread=()=>new Set(L.flatMap(l=>l.read.map(r=>r[0]))).size;
 const PLAY={spread:'Mean and spread',dist:'Three distances',proj:'Projection as a shadow',matrix:'What a matrix does',shapes:'Shapes of functions',descent:'Walking downhill',bayes:'Bayes with 100 people',normal:'The bell curve',cov:'Tilted clouds',stdhist:'Standardizing a histogram',knn:'Nearest neighbours',pca:'Find the best shadow',post:'Two classes, one feature',linreg:'Fit a line',logit:'Colour a plane with probabilities',split:'The best question of a tree',cv:'Cross-validation counter',roc:'Threshold and ROC curve',mcn:'Is the difference real?',ridge:'Hold a wild curve back',boost:'AdaBoost weights',net:'A tiny neural network',paths:'Paths to the valley',kmeans:'K-means, step by step',linkage:'Dendrograms and linkage',rand:'Rand index',em:'Two bells share the data',kde:'Hills of sand',ae:'Squeeze and rebuild',perp:'Perplexity',live:'A network that learns live'};
